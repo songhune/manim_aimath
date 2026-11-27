@@ -1,0 +1,107 @@
+[
+ {
+  "scene": "MontyHallSwitch",
+  "title": "몬티 홀 문제 · 문을 바꿀 확률",
+  "url": "https://songhune.github.io/manim_aimath/am_10/MontyHallSwitch.html",
+  "slides": 11,
+  "kb": 1598
+ },
+ {
+  "scene": "ConditionalProbabilityCrowd",
+  "title": "조건부 확률 · 표본공간의 축소",
+  "url": "https://songhune.github.io/manim_aimath/am_10/ConditionalProbabilityCrowd.html",
+  "slides": 12,
+  "kb": 3298
+ },
+ {
+  "scene": "IndependenceDiceGrid",
+  "title": "독립사건 · 주사위 두 개",
+  "url": "https://songhune.github.io/manim_aimath/am_10/IndependenceDiceGrid.html",
+  "slides": 9,
+  "kb": 1996
+ },
+ {
+  "scene": "BayesAreaSpam",
+  "title": "베이즈 정리 · 스팸 필터",
+  "url": "https://songhune.github.io/manim_aimath/am_10/BayesAreaSpam.html",
+  "slides": 10,
+  "kb": 1512
+ },
+ {
+  "scene": "ExpectationBalance",
+  "title": "기댓값과 분산 · 막대의 균형점",
+  "url": "https://songhune.github.io/manim_aimath/am_10/ExpectationBalance.html",
+  "slides": 11,
+  "kb": 1693
+ },
+ {
+  "scene": "BinomialCounting",
+  "title": "이항분포 · 성공 수가 같은 결과",
+  "url": "https://songhune.github.io/manim_aimath/am_10/BinomialCounting.html",
+  "slides": 11,
+  "kb": 2439
+ },
+ {
+  "scene": "PoissonLimit",
+  "title": "이항분포와 푸아송분포",
+  "url": "https://songhune.github.io/manim_aimath/am_10/PoissonLimit.html",
+  "slides": 9,
+  "kb": 1796
+ },
+ {
+  "scene": "NormalStandardize",
+  "title": "정규분포와 표준화",
+  "url": "https://songhune.github.io/manim_aimath/am_10/NormalStandardize.html",
+  "slides": 13,
+  "kb": 1859
+ },
+ {
+  "scene": "BinomialNormalApprox",
+  "title": "이항분포의 정규분포 근사",
+  "url": "https://songhune.github.io/manim_aimath/am_10/BinomialNormalApprox.html",
+  "slides": 11,
+  "kb": 1773
+ },
+ {
+  "scene": "CentralLimitDice",
+  "title": "중심극한정리 · 주사위의 표본평균",
+  "url": "https://songhune.github.io/manim_aimath/am_10/CentralLimitDice.html",
+  "slides": 10,
+  "kb": 1913
+ },
+ {
+  "scene": "BellCurveRootPi",
+  "title": "종 곡선의 밑넓이와 원주율",
+  "url": "https://songhune.github.io/manim_aimath/am_10/BellCurveRootPi.html",
+  "slides": 16,
+  "kb": 2031
+ },
+ {
+  "scene": "GaussianBellSurface",
+  "title": "두 변수로 늘린 종 곡면",
+  "url": "https://songhune.github.io/manim_aimath/am_10/GaussianBellSurface.html",
+  "slides": 13,
+  "kb": 3348
+ },
+ {
+  "scene": "CylinderShellVolume",
+  "title": "원기둥 껍질과 회전체의 부피",
+  "url": "https://songhune.github.io/manim_aimath/am_10/CylinderShellVolume.html",
+  "slides": 13,
+  "kb": 5111
+ },
+ {
+  "scene": "VolumeTwoWays",
+  "title": "부피를 세는 두 가지 방법",
+  "url": "https://songhune.github.io/manim_aimath/am_10/VolumeTwoWays.html",
+  "slides": 17,
+  "kb": 1951
+ },
+ {
+  "scene": "HerschelTwoProperties",
+  "title": "두 성질이 정하는 종 모양",
+  "url": "https://songhune.github.io/manim_aimath/am_10/HerschelTwoProperties.html",
+  "slides": 20,
+  "kb": 2782
+ }
+]
