@@ -71,37 +71,37 @@
  },
  {
   "scene": "BellCurveRootPi",
-  "title": "종 곡선의 밑넓이와 원주율",
+  "title": "Area under the Bell Curve",
   "url": "https://songhune.github.io/manim_aimath/am_10/BellCurveRootPi.html",
   "slides": 16,
-  "kb": 2031
+  "kb": 2167
  },
  {
   "scene": "GaussianBellSurface",
-  "title": "두 변수로 늘린 종 곡면",
+  "title": "Bell Curve in Two Variables",
   "url": "https://songhune.github.io/manim_aimath/am_10/GaussianBellSurface.html",
   "slides": 13,
-  "kb": 3348
+  "kb": 3474
  },
  {
   "scene": "CylinderShellVolume",
-  "title": "원기둥 껍질과 회전체의 부피",
+  "title": "Cylindrical Shells and Volume",
   "url": "https://songhune.github.io/manim_aimath/am_10/CylinderShellVolume.html",
   "slides": 13,
-  "kb": 5111
+  "kb": 5252
  },
  {
   "scene": "VolumeTwoWays",
-  "title": "부피를 세는 두 가지 방법",
+  "title": "Two Ways to Count the Volume",
   "url": "https://songhune.github.io/manim_aimath/am_10/VolumeTwoWays.html",
   "slides": 17,
-  "kb": 1951
+  "kb": 2150
  },
  {
   "scene": "HerschelTwoProperties",
-  "title": "두 성질이 정하는 종 모양",
+  "title": "Two Properties Fix the Shape",
   "url": "https://songhune.github.io/manim_aimath/am_10/HerschelTwoProperties.html",
   "slides": 20,
-  "kb": 2782
+  "kb": 3099
  }
 ]

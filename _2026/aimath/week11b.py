@@ -12,6 +12,7 @@
 - 같은 부피를 y 를 고정한 단면으로 세면 C = ∫e^{-x²}dx 의 제곱이다. 두 셈을 맞추면 C² = π, 곧 C = √π (보충 10-F).
 - 왜 하필 e^{-x²} 인가. 밀도가 원점에서의 거리만으로 정해지고 x · y 가 독립이면 꼴은 e^{-cx²} 뿐이다(보충 10-G).
 식의 값은 모두 씬 안에서 계산하거나 적분 계산을 화면에 적는다(하네스 3.8).
+화면 문구는 영어, 여섯 낱말까지다 — 원본이 영어 강의이고 확률통계 영상과 같은 자리에 쓰인다(2026-11-27 결정).
 
 참고: legacy/_2023/gauss_int/ (integral.py · herschel.py · supplements.py) — 3b1b "Why π is in the normal distribution"
 의 전개 순서다. 내용을 한국어로 옮기고 코드는 이 저장소의 틀(week04 의 글자 · week10 의 3차원 도구)로 새로 썼다.
@@ -62,12 +63,6 @@ def bell_graph(ax, scale=1.0, color=ACCENT, width=3):
     return graph.set_stroke(color, width)
 
 
-def named_row(name, tex, color=INK, size=32):
-    """`이름 = 식` 한 줄. 한글은 Tex 안에 넣을 수 없어 글자와 식을 나란히 놓는다."""
-    return VGroup(caption(name, 22, color),
-                  Tex(tex, font_size=size).set_color(color)).arrange(RIGHT, buff=0.16)
-
-
 def cylinder_at(ax, r, color=TEAL_D, opacity=0.85):
     """반지름 r, 높이 e^{-r²} 인 원기둥 껍질 하나."""
     cyl = Cylinder(color=color, opacity=opacity)
@@ -91,14 +86,14 @@ class BellCurveRootPi(InteractiveScene):
     """
 
     def construct(self):
-        head_of(self, "종 곡선의 밑넓이", "보충 10-C")
+        head_of(self, "Area under the Bell Curve", "Supplement 10-C")
         ax = bell_axes()
         graph = bell_graph(ax)
         glabel = Tex(R"e^{-x^{2}}", font_size=46).set_color(ACCENT)
         glabel.next_to(ax.i2gp(1.05, graph), UR, buff=0.05)
         self.play(FadeIn(ax), run_time=0.6)
         self.play(ShowCreation(graph), FadeIn(glabel), run_time=1.2)
-        shown = footnote(self, "종 모양 곡선과 밑넓이")
+        shown = footnote(self, "the bell curve and its area")
         self.wait(1.4)
 
         # 넓이를 적분으로 적는다
@@ -112,7 +107,7 @@ class BellCurveRootPi(InteractiveScene):
         rects = ax.get_riemann_rectangles(graph, dx=0.4, colors=(ACCENT, CALM), fill_opacity=0.7)
         rects.set_stroke(WHITE, 1)
         self.play(graph.animate.set_fill(opacity=0), FadeIn(rects, lag_ratio=0.1), run_time=1.4)
-        shown = footnote(self, "폭 dx 인 직사각형의 합", CALM, shown)
+        shown = footnote(self, "sum of rectangles of width dx", CALM, shown)
         self.wait(1.6)
         for dx in (0.2, 0.1, 0.05):
             new_rects = ax.get_riemann_rectangles(graph, dx=dx, colors=(ACCENT, CALM), fill_opacity=0.7)
@@ -132,7 +127,7 @@ class BellCurveRootPi(InteractiveScene):
         cross = box(indef, WARN, buff=0.14)
         self.play(FadeOut(integral), FadeIn(panel, lag_ratio=0.2), run_time=1.0)
         self.play(ShowCreation(cross), run_time=0.6)
-        shown = footnote(self, "부정적분은 초등함수가 아님", WARN, shown)
+        shown = footnote(self, "no elementary antiderivative", WARN, shown)
         self.wait(2.2)
 
         # 그래도 넓이는 정해진다
@@ -140,7 +135,7 @@ class BellCurveRootPi(InteractiveScene):
         answer.set_color(DONE).move_to([3.4, 2.1, 0])
         self.play(FadeOut(panel), FadeOut(cross), FadeIn(answer, UP), run_time=1.0)
         self.play(FlashAround(answer, time_width=1.5, run_time=1.6, color=DONE))
-        shown = footnote(self, "원이 없는 적분에 원주율", DONE, shown)
+        shown = footnote(self, "pi appears with no circle", DONE, shown)
         self.wait(2.0)
 
         # 정규분포 식의 자리
@@ -151,7 +146,7 @@ class BellCurveRootPi(InteractiveScene):
         mark = box(pdf[R"\sqrt{2\pi}"], DONE, buff=0.08)
         self.play(FadeIn(pdf, UP), run_time=0.9)
         self.play(ShowCreation(mark), run_time=0.6)
-        shown = footnote(self, "정규분포의 분모에 있는 원주율", DONE, shown)
+        shown = footnote(self, "the constant in the normal density", DONE, shown)
         self.wait(3.0)
 
 
@@ -168,7 +163,7 @@ class GaussianBellSurface(InteractiveScene):
     """
 
     def construct(self):
-        head3d(self, "두 변수로 늘린 종 곡면", "보충 10-D")
+        head3d(self, "Bell Curve in Two Variables", "Supplement 10-D")
         ax, labels = axes3d((-3, 3, 1), (-3, 3, 1), (0, 1.3, 0.5), width=5.6, height=5.6, depth=2.4)
         ax.shift(DOWN * 0.4)
         self.frame.reorient(0, 88, 0, center=(1.3, 0.0, 0.3), height=8.6)
@@ -180,7 +175,7 @@ class GaussianBellSurface(InteractiveScene):
         rows = [Tex(R"f_{1}(x)=e^{-x^{2}}", font_size=34).set_color(ACCENT)]
         panel = right_panel(self, rows, width=3.6, shift=UP * 1.2)
         self.play(ShowCreation(curve), FadeIn(panel), run_time=1.2)
-        shown = note3d(self, "돌리기 전의 종 곡선", ACCENT)
+        shown = note3d(self, "the bell curve before rotating", ACCENT)
         self.wait(1.4)
 
         # z 축으로 돌려 곡면을 만든다
@@ -195,7 +190,7 @@ class GaussianBellSurface(InteractiveScene):
             run_time=4.0,
         )
         self.play(FadeOut(curve), run_time=0.5)
-        shown = note3d(self, "곡선을 z 축으로 돌린 회전체", CALM, shown)
+        shown = note3d(self, "a surface of revolution", CALM, shown)
         self.wait(1.6)
 
         # 두 변수의 곱으로 쓴 식
@@ -203,7 +198,7 @@ class GaussianBellSurface(InteractiveScene):
         row3 = Tex(R"=e^{-(x^{2}+y^{2})}", font_size=34).set_color(INK)
         panel2 = right_panel(self, [rows[0].copy(), row2, row3], width=4.2, shift=UP * 0.9)
         self.play(FadeOut(panel), FadeIn(panel2, lag_ratio=0.3), run_time=1.2)
-        shown = note3d(self, "두 종 곡선의 곱", INK, shown)
+        shown = note3d(self, "a product of two bell curves", INK, shown)
         self.wait(2.0)
 
         # 밑면의 점과 원점까지의 거리
@@ -217,7 +212,7 @@ class GaussianBellSurface(InteractiveScene):
             line.set_flat_stroke(False)
         self.play(FadeIn(dot), ShowCreation(x_line), ShowCreation(y_line), run_time=1.0)
         self.play(ShowCreation(r_line), run_time=0.8)
-        shown = note3d(self, "원점까지의 거리 r", WARN, shown)
+        shown = note3d(self, "distance r from the origin", WARN, shown)
         self.wait(1.4)
 
         row4 = Tex(R"x^{2}+y^{2}=r^{2}", font_size=34).set_color(WARN)
@@ -238,7 +233,7 @@ class GaussianBellSurface(InteractiveScene):
             run_time=4.0,
         )
         dot.clear_updaters()
-        shown = note3d(self, "같은 원 위에서 높이가 같음", DONE, shown)
+        shown = note3d(self, "same height on the same circle", DONE, shown)
         self.wait(2.4)
 
 
@@ -255,7 +250,7 @@ class CylinderShellVolume(InteractiveScene):
     """
 
     def construct(self):
-        head3d(self, "원기둥 껍질과 부피", "보충 10-E")
+        head3d(self, "Cylindrical Shells and Volume", "Supplement 10-E")
         ax, labels = axes3d((-3, 3, 1), (-3, 3, 1), (0, 1.3, 0.5), width=5.6, height=5.6, depth=2.4)
         ax.shift(DOWN * 0.4)
         self.frame.reorient(-26, 68, 0, center=(1.3, 0.0, 0.3), height=9.0)
@@ -269,7 +264,7 @@ class CylinderShellVolume(InteractiveScene):
         r0, dr = 0.7, 0.12
         shell = cylinder_at(ax, r0)
         self.play(FadeOut(surface), FadeIn(shell), run_time=0.8)
-        shown = note3d(self, "반지름 r 인 껍질 한 겹", CALM)
+        shown = note3d(self, "one shell of radius r", CALM)
         self.wait(1.4)
 
         # 껍질을 펼친 직사각형
@@ -285,21 +280,21 @@ class CylinderShellVolume(InteractiveScene):
         hud(self, w_brace, h_brace, w_label, h_label)
         self.play(FadeIn(sheet, scale=0.8), run_time=1.2)
         self.play(GrowFromCenter(w_brace), FadeIn(w_label), run_time=0.7)
-        shown = note3d(self, "펼친 가로는 둘레 2πr", WARN, shown)
+        shown = note3d(self, "unrolled width is the circumference", WARN, shown)
         self.wait(1.4)
         self.play(GrowFromCenter(h_brace), FadeIn(h_label), run_time=0.7)
-        shown = note3d(self, "세로는 껍질의 높이", DONE, shown)
+        shown = note3d(self, "height of the shell", DONE, shown)
         self.wait(1.6)
 
         # 두께 dr 을 곱한 부피
         rows = [
-            named_row("겉넓이", R"=2\pi r\cdot e^{-r^{2}}", INK),
-            named_row("부피", R"=2\pi r\cdot e^{-r^{2}}\,dr", DONE),
+            Tex(R"\text{Area}=2\pi r\cdot e^{-r^{2}}", font_size=32).set_color(INK),
+            Tex(R"\text{Volume}=2\pi r\cdot e^{-r^{2}}\,dr", font_size=32).set_color(DONE),
         ]
         panel = right_panel(self, rows, width=4.4, shift=UP * 1.1)
         thick = Group(cylinder_at(ax, r0), cylinder_at(ax, r0 + dr))
         self.play(FadeIn(panel, lag_ratio=0.3), FadeIn(thick[1]), run_time=1.2)
-        shown = note3d(self, "두께 dr 을 곱한 부피", DONE, shown)
+        shown = note3d(self, "times the thickness dr", DONE, shown)
         self.wait(2.0)
 
         # 껍질을 모두 쌓는다
@@ -309,7 +304,7 @@ class CylinderShellVolume(InteractiveScene):
             FadeOut(thick[1]), FadeOut(shell), run_time=0.8,
         )
         self.play(ShowIncreasingSubsets(shells), run_time=4.0)
-        shown = note3d(self, "껍질을 모두 쌓은 것이 부피", CALM, shown)
+        shown = note3d(self, "all the shells stacked up", CALM, shown)
         self.wait(1.6)
 
         total = Tex(R"\int_{0}^{\infty} 2\pi r\,e^{-r^{2}}\,dr", font_size=36).set_color(DONE)
@@ -335,10 +330,10 @@ class VolumeTwoWays(InteractiveScene):
     """
 
     def construct(self):
-        head_of(self, "부피를 세는 두 가지 방법", "보충 10-F")
+        head_of(self, "Two Ways to Count the Volume", "Supplement 10-F")
 
         # 왼쪽 — 껍질로 센 값
-        left_head = caption("껍질로 센 부피", 24, CALM).move_to([-3.6, 1.9, 0])
+        left_head = caption("volume by shells", 24, CALM).move_to([-3.6, 1.9, 0])
         left = VGroup(
             Tex(R"\int_{0}^{\infty} 2\pi r\,e^{-r^{2}}\,dr", font_size=36).set_color(INK),
             Tex(R"=\pi\int_{0}^{\infty} 2r\,e^{-r^{2}}\,dr", font_size=36).set_color(INK),
@@ -346,7 +341,7 @@ class VolumeTwoWays(InteractiveScene):
             Tex(R"=\pi(0-(-1))=\pi", font_size=36).set_color(DONE),
         ).arrange(DOWN, buff=0.34, aligned_edge=LEFT).move_to([-3.6, -0.2, 0])
         self.play(FadeIn(left_head), run_time=0.5)
-        shown = footnote(self, "껍질을 모은 값은 원주율", CALM)
+        shown = footnote(self, "shells add up to pi", CALM)
         for row in left:
             self.play(FadeIn(row, UP), run_time=0.7)
             self.wait(0.6)
@@ -355,14 +350,14 @@ class VolumeTwoWays(InteractiveScene):
         self.wait(1.6)
 
         # 오른쪽 — 단면으로 센 값
-        right_head = caption("단면으로 센 부피", 24, WARN).move_to([3.4, 1.9, 0])
+        right_head = caption("volume by slices", 24, WARN).move_to([3.4, 1.9, 0])
         right = VGroup(
             Tex(R"C=\int_{-\infty}^{\infty} e^{-x^{2}}\,dx", font_size=36).set_color(ACCENT),
-            named_row("단면 넓이", R"=C\,e^{-y^{2}}", INK, size=36),
+            Tex(R"\text{slice area}=C\,e^{-y^{2}}", font_size=36).set_color(INK),
             Tex(R"\int_{-\infty}^{\infty} C\,e^{-y^{2}}\,dy=C^{2}", font_size=36).set_color(DONE),
         ).arrange(DOWN, buff=0.34, aligned_edge=LEFT).move_to([3.4, 0.1, 0])
         self.play(FadeIn(right_head), run_time=0.5)
-        shown = footnote(self, "단면을 모은 값은 C 의 제곱", WARN, shown)
+        shown = footnote(self, "slices add up to C squared", WARN, shown)
         for row in right:
             self.play(FadeIn(row, UP), run_time=0.7)
             self.wait(0.6)
@@ -381,7 +376,7 @@ class VolumeTwoWays(InteractiveScene):
         self.play(FadeIn(conclusion[0], UP), run_time=0.8)
         self.play(FadeIn(conclusion[1], UP), run_time=0.8)
         self.play(FlashAround(conclusion[1], time_width=1.5, run_time=1.6, color=DONE))
-        shown = footnote(self, "두 셈을 맞춘 결과", DONE, shown)
+        shown = footnote(self, "matching the two counts", DONE, shown)
         self.wait(2.0)
 
         # σ 가 들어간 꼴
@@ -391,7 +386,7 @@ class VolumeTwoWays(InteractiveScene):
         scaled.move_to([0, -2.2, 0])
         self.play(FadeIn(scaled, UP), run_time=0.9)
         self.play(ShowCreation(box(scaled[R"\sqrt{2\pi}"], DONE, buff=0.1)), run_time=0.6)
-        shown = footnote(self, "정규분포 분모의 출처", DONE, shown)
+        shown = footnote(self, "where the normal constant comes from", DONE, shown)
         self.wait(3.0)
 
 
@@ -410,7 +405,7 @@ class HerschelTwoProperties(InteractiveScene):
     """
 
     def construct(self):
-        head_of(self, "두 성질이 정하는 꼴", "보충 10-G")
+        head_of(self, "Two Properties Fix the Shape", "Supplement 10-G")
         np.random.seed(0)
         p = NumberPlane(
             x_range=(-2, 2, 1), y_range=(-2, 2, 1), faded_line_ratio=0,
@@ -427,11 +422,11 @@ class HerschelTwoProperties(InteractiveScene):
         hits = VGroup(*[Dot(p.c2p(x, y), radius=0.035).set_color(ACCENT).set_opacity(0.8)
                         for x, y in zip(xs, ys)])
         self.play(ShowIncreasingSubsets(hits), run_time=2.4)
-        shown = footnote(self, "과녁에 꽂힌 자리의 분포", ACCENT)
+        shown = footnote(self, "darts landing on the board", ACCENT)
         self.wait(1.4)
 
         # 성질 1 — 거리만으로 정해진다
-        prop1 = caption("성질 1 · 거리만으로 정해짐", 24, CALM).move_to([2.9, 2.5, 0])
+        prop1 = caption("Property 1 · distance only", 24, CALM).move_to([2.9, 2.5, 0])
         x0, y0 = 0.9, 0.7
         r0 = sqrt(x0 ** 2 + y0 ** 2)
         dot = Dot(p.c2p(x0, y0), radius=0.06).set_color(WARN)
@@ -449,11 +444,11 @@ class HerschelTwoProperties(InteractiveScene):
         row1 = Tex(R"f_{2}(x,y)=f(r)=f\big(\sqrt{x^{2}+y^{2}}\big)", font_size=34).set_color(CALM)
         row1.move_to([2.9, 1.7, 0])
         self.play(FadeIn(row1, UP), run_time=0.8)
-        shown = footnote(self, "같은 원 위에서 같은 값", DONE, shown)
+        shown = footnote(self, "same value on the same circle", DONE, shown)
         self.wait(2.0)
 
         # 성질 2 — 두 좌표가 독립이다
-        prop2 = caption("성질 2 · 두 좌표의 독립", 24, WARN).move_to([2.9, 0.9, 0])
+        prop2 = caption("Property 2 · independent coordinates", 24, WARN).move_to([2.9, 0.9, 0])
         x_mark = Line(p.c2p(x0, -2), p.c2p(x0, 2)).set_stroke(ACCENT, 2)
         y_mark = Line(p.c2p(-2, y0), p.c2p(2, y0)).set_stroke(DONE, 2)
         row2 = Tex(R"f_{2}(x,y)=g(x)\,g(y)", font_size=34).set_color(WARN)
@@ -461,7 +456,7 @@ class HerschelTwoProperties(InteractiveScene):
         self.play(FadeOut(same), FadeOut(r_line), FadeOut(r_label), run_time=0.5)
         self.play(FadeIn(prop2), ShowCreation(x_mark), ShowCreation(y_mark), run_time=1.0)
         self.play(FadeIn(row2, UP), run_time=0.8)
-        shown = footnote(self, "두 좌표가 서로 독립", WARN, shown)
+        shown = footnote(self, "the two coordinates are independent", WARN, shown)
         self.wait(2.0)
 
         # y = 0 을 넣어 두 식을 잇는다
@@ -476,7 +471,7 @@ class HerschelTwoProperties(InteractiveScene):
         self.play(FadeIn(rows[1], UP), run_time=0.8)
         eq_box = box(rows[1], DONE, buff=0.12)
         self.play(ShowCreation(eq_box), run_time=0.6)
-        shown = footnote(self, "두 성질이 남긴 함수방정식", DONE, shown)
+        shown = footnote(self, "the functional equation that remains", DONE, shown)
         self.wait(2.2)
 
         # 함수방정식을 풀면 지수함수가 나온다
@@ -491,10 +486,10 @@ class HerschelTwoProperties(InteractiveScene):
             FadeOut(p), FadeOut(rings), FadeOut(dot), FadeOut(prop1), FadeOut(prop2),
             FadeOut(row1), FadeOut(row2), FadeOut(rows), FadeOut(eq_box), run_time=0.9,
         )
-        shown = footnote(self, "더하기를 곱하기로 바꾸는 꼴", CALM, shown)
+        shown = footnote(self, "adding inputs, multiplying outputs", CALM, shown)
         for row in solve:
             self.play(FadeIn(row, UP), run_time=0.8)
             self.wait(0.7)
         self.play(FlashAround(solve[3], time_width=1.5, run_time=1.6, color=DONE))
-        shown = footnote(self, "원 대칭과 독립이 남긴 꼴", DONE, shown)
+        shown = footnote(self, "forced by the two properties", DONE, shown)
         self.wait(3.0)

@@ -234,7 +234,7 @@ SECTIONS = {
         ("10.1 조건부 확률과 베이즈 정리", ["MontyHallSwitch", "ConditionalProbabilityCrowd", "IndependenceDiceGrid", "BayesAreaSpam"]),
         ("10.2 이산확률분포", ["ExpectationBalance", "BinomialCounting", "PoissonLimit"]),
         ("10.3 연속확률분포", ["NormalStandardize", "BinomialNormalApprox", "CentralLimitDice"]),
-        ("보충 · 정규분포의 식에 있는 원주율", ["BellCurveRootPi", "GaussianBellSurface",
+        ("Supplement · Why π Is in the Normal Distribution", ["BellCurveRootPi", "GaussianBellSurface",
                                    "CylinderShellVolume", "VolumeTwoWays", "HerschelTwoProperties"]),
     ],
     "bd_05": [
