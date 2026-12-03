@@ -193,7 +193,37 @@ PS1_09_INSERT = [
 ]
 PS1_09_ANCHORS = {name: after + 1 for after, names in PS1_09_INSERT for name in names}
 
+# PS2_ch10 (Chapter 10, week10.py, 2026-11-30) 삽입표. 원본은 도구/레이아웃_정리_PS2_10.py 로 정리한 82장.
+# 개념 영상 9편은 모두 그 개념 장 **앞**. 번호 붙은 예제의 답은 어느 영상에도 없다(본문 예 — 백신 20명 · 몸무게 68 kg · 주사위 120회 · 유권자 1000명).
+PS2_10_INSERT = [
+    (6, ["TypeIAndTypeIIErrors"]),            # 7 = 백신 예 (α · β 의 계산은 8)
+    (8, ["CriticalValueTradeoff"]),           # 9 = 임계값 8 → 7, n = 100
+    (10, ["PowerAgainstAlternatives"]),       # 11 = 참 평균 70 · 68.5 일 때의 β, 12 = 정의 10.4 검정력
+    (12, ["OneAndTwoTailedRegions"]),         # 13 = 단측검정과 양측검정
+    (16, ["PValueAsTailArea"]),               # 17 = P-값의 도해 · 정의 10.5
+    (22, ["TestAndConfidenceInterval"]),      # 23 = 신뢰구간 추정과의 관계
+    (39, ["SampleSizeForPower"]),             # 40 = 10.6 표본 크기의 선택
+    (63, ["GoodnessOfFitDie"]),               # 64 = 10.11 적합도 검정 (주사위)
+    (70, ["IndependenceExpectedCounts"]),     # 71 = 10.12 독립성 검정 (분할표)
+]
+PS2_10_ANCHORS = {name: after + 1 for after, names in PS2_10_INSERT for name in names}
+
 JOBS = [
+    dict(
+        # PS2_ch10 (week10.py, 2026-11-30). 개념 영상 9편, 모두 개념 장 앞.
+        src="PS2_ch10_restyled.pptx",
+        dst="PS2_ch10_restyled_영상.pptx",
+        place="before",
+        insert=PS2_10_INSERT,
+        anchors=PS2_10_ANCHORS,
+    ),
+    dict(
+        src="PS2_ch10_restyled_한글.pptx",
+        dst="PS2_ch10_restyled_한글_영상.pptx",
+        place="before",
+        insert=PS2_10_INSERT,
+        anchors=PS2_10_ANCHORS,
+    ),
     dict(
         # PS1_09 (week09.py, 2026-11-16). 개념 영상 7편, 모두 개념 장 앞.
         src="PS1_09_restyled.pptx",

@@ -1,0 +1,65 @@
+[
+ {
+  "scene": "TypeIAndTypeIIErrors",
+  "title": "Type I and Type II Errors",
+  "url": "https://songhune.github.io/manim_aimath/ps2_10/TypeIAndTypeIIErrors.html",
+  "slides": 5,
+  "kb": 3303
+ },
+ {
+  "scene": "CriticalValueTradeoff",
+  "title": "Critical Value and Sample Size",
+  "url": "https://songhune.github.io/manim_aimath/ps2_10/CriticalValueTradeoff.html",
+  "slides": 3,
+  "kb": 3035
+ },
+ {
+  "scene": "PowerAgainstAlternatives",
+  "title": "Power of a Test",
+  "url": "https://songhune.github.io/manim_aimath/ps2_10/PowerAgainstAlternatives.html",
+  "slides": 4,
+  "kb": 2840
+ },
+ {
+  "scene": "OneAndTwoTailedRegions",
+  "title": "One- and Two-Tailed Tests",
+  "url": "https://songhune.github.io/manim_aimath/ps2_10/OneAndTwoTailedRegions.html",
+  "slides": 3,
+  "kb": 1899
+ },
+ {
+  "scene": "PValueAsTailArea",
+  "title": "P-Value",
+  "url": "https://songhune.github.io/manim_aimath/ps2_10/PValueAsTailArea.html",
+  "slides": 7,
+  "kb": 2944
+ },
+ {
+  "scene": "TestAndConfidenceInterval",
+  "title": "Test and Confidence Interval",
+  "url": "https://songhune.github.io/manim_aimath/ps2_10/TestAndConfidenceInterval.html",
+  "slides": 8,
+  "kb": 2514
+ },
+ {
+  "scene": "SampleSizeForPower",
+  "title": "Choice of Sample Size",
+  "url": "https://songhune.github.io/manim_aimath/ps2_10/SampleSizeForPower.html",
+  "slides": 6,
+  "kb": 2823
+ },
+ {
+  "scene": "GoodnessOfFitDie",
+  "title": "Goodness-of-Fit Test",
+  "url": "https://songhune.github.io/manim_aimath/ps2_10/GoodnessOfFitDie.html",
+  "slides": 3,
+  "kb": 1932
+ },
+ {
+  "scene": "IndependenceExpectedCounts",
+  "title": "Test for Independence",
+  "url": "https://songhune.github.io/manim_aimath/ps2_10/IndependenceExpectedCounts.html",
+  "slides": 7,
+  "kb": 5055
+ }
+]

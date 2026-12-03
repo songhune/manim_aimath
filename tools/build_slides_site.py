@@ -40,7 +40,7 @@ SITE = "https://songhune.github.io/manim_aimath"
 # ── 과목·장 메타 ─────────────────────────────────────────────────────
 # 장 이름의 앞머리(am, ps1)로 과목을 가른다. 새 장을 넣을 때 CHAPTER_TITLE 과
 # SECTIONS 두 곳만 채우면 목차가 따라 만들어진다.
-COURSE_OF_PREFIX = {"am": "aimath", "ps1": "probstat", "bd": "bigdata", "ml": "ml"}
+COURSE_OF_PREFIX = {"am": "aimath", "ps1": "probstat", "ps2": "probstat", "bd": "bigdata", "ml": "ml"}
 
 COURSE = {
     "aimath": {
@@ -97,6 +97,7 @@ CHAPTER_TITLE = {
     "ps1_07": "Chapter 7 · Functions of Random Variables",
     "ps1_08": "Chapter 8 · Fundamental Sampling Distributions and Data Descriptions",
     "ps1_09": "Chapter 9 · One- and Two-Sample Estimation Problems",
+    "ps2_10": "Chapter 10 · One- and Two-Sample Tests of Hypotheses",
 }
 
 
@@ -318,6 +319,15 @@ SECTIONS = {
         ("9.9 Paired Observations", ["PairedObservations"]),
         ("9.12 Single Sample: Estimating the Variance", ["VarianceIntervalChiSquare"]),
         ("9.14 Maximum Likelihood Estimation", ["LikelihoodFunction"]),
+    ],
+    "ps2_10": [
+        ("10.2 Testing a Statistical Hypothesis",
+         ["TypeIAndTypeIIErrors", "CriticalValueTradeoff", "PowerAgainstAlternatives", "OneAndTwoTailedRegions"]),
+        ("10.3 The Use of P-Values for Decision Making", ["PValueAsTailArea"]),
+        ("10.4 Single Sample: Tests Concerning a Single Mean", ["TestAndConfidenceInterval"]),
+        ("10.6 Choice of Sample Size for Testing Means", ["SampleSizeForPower"]),
+        ("10.11 Goodness-of-Fit Test", ["GoodnessOfFitDie"]),
+        ("10.12 Test for Independence", ["IndependenceExpectedCounts"]),
     ],
 }
 
